@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Chrome Bible Extension</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- Top Header with Brand Logo slot & Version Badge -->
+      <header class="app-header">
+        <div class="brand">
+          <img
+            id="brand-logo"
+            class="brand-logo"
+            alt="Chrome Bible Extension logo"
+            hidden
+          />
+          <div id="brand-mark" class="brand-mark" aria-hidden="true">📖</div>
+          <div class="brand-text">
+            <h1 class="brand-title">Bible.com Companion</h1>
+            <span class="brand-subtitle">Search &amp; Copy Verses</span>
+          </div>
+        </div>
+        <div class="header-meta">
+          <button
+            type="button"
+            id="sync-tab-btn"
+            class="ghost-btn"
+            title="Sync with active Bible.com tab"
+          >
+            Sync Tab
+          </button>
+          <span id="version-badge" class="version-badge" aria-label="Extension version">v0.1.0</span>
+        </div>
+      </header>
+
+      <!-- Translation + Search Controls -->
+      <section class="controls-card" aria-label="Search and translation controls">
+        <form id="search-form" class="search-row">
+          <label for="search-input" class="sr-only">Search words or enter a Bible reference</label>
+          <input
+            id="search-input"
+            type="search"
+            class="search-input"
+            placeholder="Search words or reference (e.g. John 1, love, Ps 23:1-4)"
+            autocomplete="off"
+          />
+          <button type="submit" id="search-btn" class="primary-btn">Search</button>
+        </form>
+
+        <div class="translation-row">
+          <label for="version-select" class="field-label">Translation</label>
+          <select id="version-select" class="select-control" aria-label="Bible translation"></select>
+          <button
+            type="button"
+            id="open-bible-btn"
+            class="ghost-btn"
+            title="Open current passage or search on Bible.com"
+          >
+            Bible.com ↗
+          </button>
+        </div>
+
+        <!-- Copy Format Options -->
+        <details class="format-details">
+          <summary class="format-summary">Copy Format Options</summary>
+          <div class="format-grid">
+            <label class="format-field">
+              <span>Layout</span>
+              <select id="copy-style-select" class="select-control">
+                <option value="reference-after">Verse text, then reference</option>
+                <option value="reference-before">Reference header, then verse</option>
+                <option value="quoted">“Verse text” — Reference</option>
+                <option value="text-only">Verse text only</option>
+              </select>
+            </label>
+            <div class="format-checks">
+              <label class="check-label">
+                <input type="checkbox" id="include-numbers-check" />
+                <span>Include verse numbers <code>[1]</code></span>
+              </label>
+              <label class="check-label">
+                <input type="checkbox" id="include-link-check" />
+                <span>Append Bible.com link</span>
+              </label>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- Mode Tabs: Chapter Reader vs Search Results -->
+      <nav class="mode-tabs" aria-label="View mode">
+        <button
+          type="button"
+          id="tab-reader"
+          class="mode-tab"
+          aria-pressed="true"
+        >
+          Chapter Reader
+        </button>
+        <button
+          type="button"
+          id="tab-search"
+          class="mode-tab"
+          aria-pressed="false"
+        >
+          Search Results <span id="search-count-pill" class="count-pill" hidden>0</span>
+        </button>
+      </nav>
+
+      <!-- Chapter Reader Pane -->
+      <main id="reader-pane" class="pane">
+        <div class="chapter-nav">
+          <button type="button" id="prev-chapter-btn" class="icon-btn" aria-label="Previous chapter" title="Previous chapter">
+            ◀
+          </button>
+          <select id="book-select" class="select-control book-select" aria-label="Book"></select>
+          <select id="chapter-select" class="select-control chapter-select" aria-label="Chapter"></select>
+          <button type="button" id="next-chapter-btn" class="icon-btn" aria-label="Next chapter" title="Next chapter">
+            ▶
+          </button>
+        </div>
+
+        <!-- Multi-verse Selection Action Bar -->
+        <div id="selection-bar" class="selection-bar" hidden>
+          <span id="selection-summary" class="selection-summary">0 selected</span>
+          <div class="selection-actions">
+            <span class="copy-wrap">
+              <button type="button" id="copy-selected-btn" class="primary-btn small-btn">
+                Copy Selected
+              </button>
+              <span class="tip" role="status"></span>
+            </span>
+            <button type="button" id="select-all-btn" class="ghost-btn small-btn">All</button>
+            <button type="button" id="clear-selection-btn" class="ghost-btn small-btn">Clear</button>
+          </div>
+        </div>
+
+        <div id="reader-status" class="state-banner" hidden></div>
+
+        <div id="verses-container" class="verses-container" aria-live="polite"></div>
+        <footer id="copyright-footer" class="copyright-footer"></footer>
+      </main>
+
+      <!-- Search Results Pane -->
+      <section id="search-pane" class="pane" hidden aria-label="Search results">
+        <div class="search-filters">
+          <select id="search-sort-select" class="select-control" aria-label="Sort search results">
+            <option value="popular">Sort: Relevance</option>
+            <option value="canonical">Sort: Book Order</option>
+          </select>
+          <select id="search-testament-select" class="select-control" aria-label="Filter by testament">
+            <option value="all">All Testaments</option>
+            <option value="ot">Old Testament</option>
+            <option value="nt">New Testament</option>
+          </select>
+        </div>
+
+        <div id="search-status" class="state-banner" hidden></div>
+
+        <ol id="search-results-list" class="search-results-list"></ol>
+
+        <div class="load-more-wrap">
+          <button type="button" id="load-more-btn" class="ghost-btn full-btn" hidden>
+            Load More Verses
+          </button>
+        </div>
+      </section>
+
+      <!-- Always-visible Session Status & Diagnostics Log Footer -->
+      <section class="session-log-panel" aria-label="Session status and diagnostics log">
+        <div class="log-header">
+          <div class="log-status-line">
+            <span id="status-dot" class="status-dot" data-state="ready" aria-hidden="true"></span>
+            <span id="status-text" class="status-text">Ready</span>
+          </div>
+          <div class="log-controls">
+            <span class="copy-wrap">
+              <button
+                type="button"
+                id="copy-log-btn"
+                class="ghost-btn tiny-btn"
+                aria-label="Copy session diagnostic log"
+              >
+                Copy log
+              </button>
+              <span class="tip" role="status"></span>
+            </span>
+            <button
+              type="button"
+              id="toggle-log-btn"
+              class="ghost-btn tiny-btn"
+              aria-expanded="true"
+              aria-controls="log-entries"
+            >
+              Hide
+            </button>
+          </div>
+        </div>
+        <div id="log-entries" class="log-entries" role="log" aria-live="off"></div>
+      </section>
+    </div>
+
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>
