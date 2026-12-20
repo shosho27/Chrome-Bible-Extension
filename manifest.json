@@ -1,8 +1,14 @@
 {
   "manifest_version": 3,
   "name": "Chrome Bible Extension",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Search Bible.com (YouVersion), browse chapters and translations, and copy verses cleanly from the Chrome side panel.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
   "permissions": [
     "sidePanel",
     "storage",
@@ -17,7 +23,12 @@
     "type": "module"
   },
   "action": {
-    "default_title": "Open Chrome Bible Extension"
+    "default_title": "Open Chrome Bible Extension",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png"
+    }
   },
   "side_panel": {
     "default_path": "sidepanel/sidepanel.html"

@@ -60,7 +60,7 @@ const logEntriesEl = document.getElementById('log-entries');
 
 // State
 const state = {
-  appVersion: '0.1.0',
+  appVersion: '0.2.0',
   mode: 'reader', // 'reader' | 'search'
   versionId: 111,
   versionMeta: null, // { id, abbr, title, books: [...] }

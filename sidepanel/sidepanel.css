@@ -134,10 +134,10 @@ body {
 }
 
 .brand-logo {
-  height: 24px;
-  width: auto;
-  max-width: 96px;
-  object-fit: contain;
+  height: 30px;
+  width: 30px;
+  border-radius: 7px;
+  object-fit: cover;
   flex-shrink: 0;
 }
 

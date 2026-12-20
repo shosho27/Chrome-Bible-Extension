@@ -42,8 +42,8 @@ English
 
 | Asset | Dimensions | Status | Filename |
 |-------|-----------|--------|----------|
-| Store Icon [REQUIRED] | 128×128 PNG | ⬜ Awaiting user-supplied app icon | `icons/icon-128.png` |
-| Header Brand Logo | SVG / PNG | ⬜ Awaiting user-supplied logo | `sidepanel/assets/logo.png` |
+| Store Icon [REQUIRED] | 128×128 PNG | ✅ Ready | `icons/icon-128.png` |
+| Header Brand Logo | 64×64 PNG | ✅ Ready | `sidepanel/assets/logo.png` |
 | Screenshot 1 [REQUIRED] | 1280×800 | ⬜ Not created | |
 | Screenshot 2 [RECOMMENDED] | 1280×800 | ⬜ Not created | |
 
@@ -72,4 +72,5 @@ English
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
+| 0.2.0 | 2026-12-20 | Applied custom open-Bible icon set (`16`, `32`, `48`, `128`) and side panel brand mark, plus friend distribution packaging. | Draft |
 | 0.1.0 | 2026-12-20 | Initial side panel reader, Bible.com search, reference parser, multi-verse clean copy, tab sync, and diagnostic log. | Draft |

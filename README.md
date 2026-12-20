@@ -1,6 +1,6 @@
 # Chrome Bible Extension
 
-**Current Version:** `v0.1.0` (Initial Side Panel Build — Pending Visual Confirmation & Custom Assets)
+**Current Version:** `v0.2.0` (Custom App Icon Applied + Friend Shareable Package Ready — Pending Live Visual Confirmation)
 
 A Manifest V3 Chrome Side Panel extension that connects directly to [Bible.com](https://www.bible.com/bible/111/JHN.1.NIV) (YouVersion) so you can search keywords, jump to passages, browse chapters across major English translations, and copy clean, footnote-free verses in one click alongside any webpage.
 
@@ -17,18 +17,25 @@ A Manifest V3 Chrome Side Panel extension that connects directly to [Bible.com](
 - **Active Tab Sync & Right-Click Search**:
   - **Sync Tab** button (and automatic sync on open if your active tab is on Bible.com) mirrors the chapter or search currently open on `bible.com`.
   - Select any text or verse reference on any webpage, right-click, and choose **Search "..." in Chrome Bible Extension**.
-- **Built-in Version & Session Diagnostics**: Displays the running version (`v0.1.0`) in the header and includes a live session status/log footer with a **Copy log** button.
+- **Built-in Version & Session Diagnostics**: Displays the running version (`v0.2.0`) in the header and includes a live session status/log footer with a **Copy log** button.
 
-## Loading Unpacked in Chrome
+## Loading Unpacked in Your Chrome
 
 1. Open `chrome://extensions` in Google Chrome.
 2. Enable **Developer mode** in the top-right corner.
 3. Click **Load unpacked** and select `/Users/shaneshornock/Github/Chrome Bible Extension`.
-4. Click the **Chrome Bible Extension** action button in the toolbar (pin it if desired) to open the Side Panel.
+4. Click the **Chrome Bible Extension** icon in the toolbar (pin it via the puzzle-piece menu) to open the Side Panel.
 
-## Applying Your Supplied Logo & App Icon
+## Sending to Friends
 
-Per project setup, generated placeholder icons are omitted so Chrome uses its clean default badge until your custom assets are supplied:
+A ready-to-share bundle with step-by-step plain-English install instructions is built at:
 
-- **Brand Logo (Header UI)**: Place your logo at `sidepanel/assets/logo.svg` or `sidepanel/assets/logo.png` (or provide the path and we will wire it in). The side panel automatically detects and displays it in the top-left brand header.
-- **App / Toolbar Icon**: Supply your icon source (PNG/SVG) and we will slice exact `16×16`, `32×32`, `48×48`, and `128×128` PNGs into `icons/` and wire `"icons"` and `"action.default_icon"` in `manifest.json`.
+- **ZIP to send friends:** `dist/Chrome-Bible-Extension-v0.2.0.zip`
+- **Instructions included inside the ZIP:** [INSTALL-FOR-FRIENDS.md](INSTALL-FOR-FRIENDS.md) + `READ-ME-FIRST-HOW-TO-INSTALL.txt`
+
+To rebuild the shareable ZIP or regenerate icons after any future edits:
+
+```sh
+swift scripts/generate-icons.swift
+./scripts/package-for-friends.sh
+```
