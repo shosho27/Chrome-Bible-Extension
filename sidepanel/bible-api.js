@@ -519,3 +519,68 @@ export function formatVersesForCopy({
 
   return formatted.trim();
 }
+
+/**
+ * Fetches discrete verses by USFM list for a translation (used for Parallel Translation Compare & Saved cards).
+ */
+export async function fetchVersesByUsfm({ versionId, usfms, signal }) {
+  const list = Array.isArray(usfms) ? usfms : [usfms];
+  const params = new URLSearchParams({
+    usfm: list.join(','),
+    versionId: String(versionId)
+  });
+  const res = await fetch(`${BIBLE_ORIGIN}/api/bible/verses?${params.toString()}`, { signal });
+  if (!res.ok) {
+    throw new Error(`Verses lookup failed with HTTP ${res.status}`);
+  }
+  const data = await res.json();
+  return Array.isArray(data) ? data : [];
+}
+
+/**
+ * Fetches chapter audio recordings from Bible.com if available for the translation.
+ */
+export async function fetchChapterAudio({ versionId, chapterUsfm, signal }) {
+  const params = new URLSearchParams({
+    usfm: chapterUsfm,
+    versionId: String(versionId)
+  });
+  const res = await fetch(`${BIBLE_ORIGIN}/api/bible/audio?${params.toString()}`, { signal });
+  if (!res.ok) return null;
+  const data = await res.json();
+  const recordings = Array.isArray(data?.recordings) ? data.recordings : [];
+  if (recordings.length === 0) return null;
+  const chosen = recordings.find((r) => r.isDefault && r.mp3Url) || recordings.find((r) => r.mp3Url);
+  if (!chosen) return null;
+  return {
+    mp3Url: chosen.mp3Url,
+    title: chosen.title || `${data.versionAbbreviation || ''} Audio`
+  };
+}
+
+/**
+ * Fetches today's official Bible.com Verse of the Day.
+ */
+export async function fetchVerseOfTheDay(signal) {
+  const res = await fetch(`${BIBLE_ORIGIN}/verse-of-the-day`, { signal });
+  if (!res.ok) {
+    throw new Error(`Verse of the Day failed with HTTP ${res.status}`);
+  }
+  const html = await res.text();
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const blockquote = doc.querySelector('blockquote');
+  if (!blockquote) return null;
+  const text = blockquote.querySelector('p')?.textContent?.replace(/\s+/g, ' ').trim() || '';
+  const link = blockquote.querySelector('footer a');
+  const reference = link?.textContent?.replace(/\s+/g, ' ').trim() || '';
+  const href = link?.getAttribute('href') || '';
+  const parsed = href ? parseBibleComUrl(`${BIBLE_ORIGIN}${href}`) : null;
+  if (!text || !reference) return null;
+  return {
+    text,
+    reference,
+    href: href ? `${BIBLE_ORIGIN}${href}` : `${BIBLE_ORIGIN}/verse-of-the-day`,
+    parsed
+  };
+}
+

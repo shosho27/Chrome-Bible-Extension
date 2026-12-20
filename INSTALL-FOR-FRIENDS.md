@@ -1,13 +1,18 @@
-# How to Install Chrome Bible Extension (v0.2.1)
+# How to Install Chrome Bible Extension (v0.3.0)
 
-Thank you for trying **Chrome Bible Extension**! It adds a Bible.com side panel right inside Google Chrome (or Brave / Microsoft Edge) so you can search keywords, look up passages, switch translations (`NIV`, `ESV`, `NLT`, `KJV`, `NKJV`, `CSB`, `NASB`, etc.), and copy clean verses alongside any document or webpage.
+Thank you for trying **Chrome Bible Extension**! It adds a Bible.com side panel right inside Google Chrome (or Brave / Microsoft Edge) so you can:
+- Search keywords or jump straight to any passage (`John 3:16`, `Psalm 23`, `1 Cor 13:4-7`)
+- Switch translations (`NIV`, `ESV`, `NLT`, `KJV`, `NKJV`, `CSB`, `NASB`, etc.)
+- Select single or multiple verses (`Shift + Click` for a range) and copy clean, footnote-free Scripture
+- **Highlight verses in 5 colors** and **add study notes** (saved locally in Chrome automatically, or click **Sign in** at the top to sync two-way with your free Bible.com / YouVersion account!)
+- Compare translations side-by-side, check the **Verse of the Day**, and listen to **chapter audio (`🔊`)**
 
 ---
 
 ## Step 1 — Unzip the File (and Keep the Folder Somewhere Permanent)
 
-1. Double-click **`Chrome-Bible-Extension-v0.2.1.zip`** (on Windows: right-click → **Extract All…**).
-2. Move the unzipped **`Chrome-Bible-Extension`** folder to a permanent spot where it won't get accidentally deleted — for example your **Documents** or **Applications** folder (avoid leaving it in *Downloads* if you regularly empty Downloads, because Chrome reads the extension from this folder).
+1. Unzip **`Chrome-Bible-Extension-v0.3.0.zip`** (or the ZIP downloaded from GitHub: https://github.com/shosho27/Chrome-Bible-Extension).
+2. Move the unzipped **`Chrome-Bible-Extension`** folder to a permanent spot where it won't get accidentally deleted — for example your **Documents** folder (avoid leaving it in *Downloads* if you regularly empty Downloads, because Chrome reads the extension from this folder).
 
 ---
 
@@ -23,22 +28,8 @@ Thank you for trying **Chrome Bible Extension**! It adds a Bible.com side panel 
 
 ---
 
-## Step 3 — Pin the Icon & Start Searching Verses
+## Step 3 — Pin the Icon & Optional Bible.com Account Sync
 
-1. Click the **puzzle-piece icon** (Extensions) near the top-right of your Chrome toolbar.
-2. Click the **Pin** icon next to **Chrome Bible Extension** so the blue open-Bible icon stays visible on your toolbar.
-3. Click the **Chrome Bible Extension** icon anytime to open the Bible side panel!
-
-### Handy Tips
-- **Search words or jump straight to a verse**: Type keywords like `in the beginning` or `grace`, or type a reference like `John 3:16`, `Psalm 23`, or `1 Cor 13:4-7` and press **Enter**.
-- **Copy multiple verses at once**: Click any verse to select it (or hold **Shift + Click** to select a range of verses), then click **Copy Selected**.
-- **Customize how verses paste**: Click **Copy Format Options** to choose whether the reference goes before or after the verse, add quotation marks, include `[1]` verse numbers, or append a Bible.com link.
-- **Right-click lookup on any website**: Highlight any verse reference or phrase on a webpage, right-click, and choose **Search "..." in Chrome Bible Extension**.
-
----
-
-## Updating to a Newer Version Later
-
-If you receive an updated ZIP later:
-1. Unzip the new folder and replace the files inside your existing **`Chrome-Bible-Extension`** folder.
-2. Visit **`chrome://extensions`** and click the circular **Reload (↻)** button on the **Chrome Bible Extension** card.
+1. Click the **puzzle-piece icon** (Extensions) near the top-right of your Chrome toolbar and click the **Pin** icon next to **Chrome Bible Extension**.
+2. Click the blue open-Bible icon anytime to open the side panel!
+3. **Optional — Sync Your Bible.com Highlights & Notes:** Click **Sign in** in the top-right of the side panel to sign in on `bible.com`. Once signed in, your highlights and notes sync automatically with your YouVersion account across devices!

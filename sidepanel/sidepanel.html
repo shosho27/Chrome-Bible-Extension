@@ -9,7 +9,7 @@
   </head>
   <body>
     <div class="app">
-      <!-- Top Header with Brand Logo slot & Version Badge -->
+      <!-- Top Header with Brand Icon, Account Sync Status & Version Badge -->
       <header class="app-header">
         <div class="brand">
           <img
@@ -21,23 +21,31 @@
           <div id="brand-mark" class="brand-mark" aria-hidden="true" hidden>📖</div>
           <div class="brand-text">
             <h1 class="brand-title">Bible.com Companion</h1>
-            <span class="brand-subtitle">Search &amp; Copy Verses</span>
+            <span id="account-subtitle" class="brand-subtitle">Local Study Mode</span>
           </div>
         </div>
         <div class="header-meta">
           <button
             type="button"
-            id="sync-tab-btn"
-            class="ghost-btn"
-            title="Sync with active Bible.com tab"
+            id="account-btn"
+            class="ghost-btn tiny-btn"
+            title="Sign in on Bible.com to sync highlights &amp; notes across devices"
           >
-            Sync Tab
+            Sign in
           </button>
-          <span id="version-badge" class="version-badge" aria-label="Extension version">v0.2.1</span>
+          <button
+            type="button"
+            id="sync-tab-btn"
+            class="ghost-btn tiny-btn"
+            title="Sync with active Bible.com tab or refresh account session"
+          >
+            Sync
+          </button>
+          <span id="version-badge" class="version-badge" aria-label="Extension version">v0.3.0</span>
         </div>
       </header>
 
-      <!-- Translation + Search Controls -->
+      <!-- Translation + Search Controls + Verse of the Day & Recent Chips -->
       <section class="controls-card" aria-label="Search and translation controls">
         <form id="search-form" class="search-row">
           <label for="search-input" class="sr-only">Search words or enter a Bible reference</label>
@@ -45,7 +53,7 @@
             id="search-input"
             type="search"
             class="search-input"
-            placeholder="Search words or reference (e.g. John 1, love, Ps 23:1-4)"
+            placeholder="Search words or reference (e.g. John 3:16, grace, Ps 23)"
             autocomplete="off"
           />
           <button type="submit" id="search-btn" class="primary-btn">Search</button>
@@ -56,13 +64,41 @@
           <select id="version-select" class="select-control" aria-label="Bible translation"></select>
           <button
             type="button"
+            id="votd-toggle-btn"
+            class="ghost-btn tiny-btn"
+            aria-expanded="false"
+            title="Show today's Bible.com Verse of the Day"
+          >
+            VOTD
+          </button>
+          <button
+            type="button"
             id="open-bible-btn"
-            class="ghost-btn"
+            class="ghost-btn tiny-btn"
             title="Open current passage or search on Bible.com"
           >
             Bible.com ↗
           </button>
         </div>
+
+        <!-- Collapsible Verse of the Day Card -->
+        <div id="votd-card" class="votd-card" hidden>
+          <div class="votd-header">
+            <span class="votd-badge">Verse of the Day</span>
+            <div class="votd-actions">
+              <button type="button" id="votd-read-btn" class="ghost-btn tiny-btn">Read</button>
+              <span class="copy-wrap">
+                <button type="button" id="votd-copy-btn" class="ghost-btn tiny-btn">Copy</button>
+                <span class="tip" role="status"></span>
+              </span>
+            </div>
+          </div>
+          <p id="votd-text" class="votd-text">Loading Verse of the Day…</p>
+          <span id="votd-ref" class="votd-ref"></span>
+        </div>
+
+        <!-- Recent Lookups Chips -->
+        <div id="recent-chips" class="recent-chips" hidden aria-label="Recent lookups"></div>
 
         <!-- Copy Format Options -->
         <details class="format-details">
@@ -91,53 +127,133 @@
         </details>
       </section>
 
-      <!-- Mode Tabs: Chapter Reader vs Search Results -->
+      <!-- Mode Tabs: Reader | Search | Saved & Notes -->
       <nav class="mode-tabs" aria-label="View mode">
-        <button
-          type="button"
-          id="tab-reader"
-          class="mode-tab"
-          aria-pressed="true"
-        >
-          Chapter Reader
+        <button type="button" id="tab-reader" class="mode-tab" aria-pressed="true">
+          Reader
         </button>
-        <button
-          type="button"
-          id="tab-search"
-          class="mode-tab"
-          aria-pressed="false"
-        >
-          Search Results <span id="search-count-pill" class="count-pill" hidden>0</span>
+        <button type="button" id="tab-search" class="mode-tab" aria-pressed="false">
+          Search <span id="search-count-pill" class="count-pill" hidden>0</span>
+        </button>
+        <button type="button" id="tab-saved" class="mode-tab" aria-pressed="false">
+          Saved &amp; Notes <span id="saved-count-pill" class="count-pill" hidden>0</span>
         </button>
       </nav>
 
-      <!-- Chapter Reader Pane -->
+      <!-- ================================================================ -->
+      <!-- PANE 1: CHAPTER READER                                           -->
+      <!-- ================================================================ -->
       <main id="reader-pane" class="pane">
         <div class="chapter-nav">
-          <button type="button" id="prev-chapter-btn" class="icon-btn" aria-label="Previous chapter" title="Previous chapter">
+          <button
+            type="button"
+            id="prev-chapter-btn"
+            class="icon-btn"
+            aria-label="Previous chapter"
+            title="Previous chapter"
+          >
             ◀
           </button>
           <select id="book-select" class="select-control book-select" aria-label="Book"></select>
           <select id="chapter-select" class="select-control chapter-select" aria-label="Chapter"></select>
-          <button type="button" id="next-chapter-btn" class="icon-btn" aria-label="Next chapter" title="Next chapter">
+          <button
+            type="button"
+            id="audio-toggle-btn"
+            class="icon-btn"
+            aria-label="Listen to chapter audio"
+            title="Listen to chapter audio"
+            hidden
+          >
+            🔊
+          </button>
+          <button
+            type="button"
+            id="next-chapter-btn"
+            class="icon-btn"
+            aria-label="Next chapter"
+            title="Next chapter"
+          >
             ▶
           </button>
         </div>
 
-        <!-- Multi-verse Selection Action Bar -->
+        <!-- Compact Audio Chapter Bar -->
+        <div id="audio-bar" class="audio-bar" hidden>
+          <span id="audio-label" class="audio-label">Audio</span>
+          <audio id="chapter-audio" class="chapter-audio" controls preload="none"></audio>
+          <button type="button" id="audio-close-btn" class="ghost-btn tiny-btn" aria-label="Close audio player">
+            ✕
+          </button>
+        </div>
+
+        <!-- Multi-Verse Study Toolbar: Copy + 5 Highlight Swatches + Add Note + Compare -->
         <div id="selection-bar" class="selection-bar" hidden>
-          <span id="selection-summary" class="selection-summary">0 selected</span>
-          <div class="selection-actions">
-            <span class="copy-wrap">
-              <button type="button" id="copy-selected-btn" class="primary-btn small-btn">
-                Copy Selected
+          <div class="selection-top">
+            <span id="selection-summary" class="selection-summary">1 verse selected</span>
+            <div class="selection-actions">
+              <span class="copy-wrap">
+                <button type="button" id="copy-selected-btn" class="primary-btn small-btn">
+                  Copy Selected
+                </button>
+                <span class="tip" role="status"></span>
+              </span>
+              <button type="button" id="note-selected-btn" class="ghost-btn small-btn">
+                + Note
               </button>
-              <span class="tip" role="status"></span>
-            </span>
-            <button type="button" id="select-all-btn" class="ghost-btn small-btn">All</button>
-            <button type="button" id="clear-selection-btn" class="ghost-btn small-btn">Clear</button>
+              <button type="button" id="compare-selected-btn" class="ghost-btn small-btn">
+                Compare
+              </button>
+              <button type="button" id="select-all-btn" class="ghost-btn tiny-btn">All</button>
+              <button type="button" id="clear-selection-btn" class="ghost-btn tiny-btn">✕</button>
+            </div>
+          </div>
+
+          <div class="highlight-toolbar" aria-label="Highlight selected verses">
+            <span class="swatch-label">Highlight:</span>
+            <div id="swatch-group" class="swatch-group"></div>
+            <button
+              type="button"
+              id="clear-highlight-btn"
+              class="ghost-btn tiny-btn"
+              title="Remove highlight from selected verses"
+            >
+              Clear color
+            </button>
           </div>
         </div>
+
+        <!-- Inline Note Composer Drawer -->
+        <section id="note-composer" class="drawer-card" hidden aria-label="Note editor">
+          <div class="drawer-header">
+            <strong id="note-composer-title" class="drawer-title">Add Note</strong>
+            <span id="note-sync-badge" class="sync-pill">Local</span>
+          </div>
+          <textarea
+            id="note-textarea"
+            class="note-textarea"
+            rows="3"
+            placeholder="Write your study note, reflection, or sermon thought…"
+          ></textarea>
+          <div class="drawer-actions">
+            <button type="button" id="note-cancel-btn" class="ghost-btn small-btn">Cancel</button>
+            <button type="button" id="note-save-btn" class="primary-btn small-btn">Save Note</button>
+          </div>
+        </section>
+
+        <!-- Parallel Translation Compare Drawer -->
+        <section id="compare-drawer" class="drawer-card" hidden aria-label="Compare translations">
+          <div class="drawer-header">
+            <strong id="compare-title" class="drawer-title">Compare Translations</strong>
+            <div class="drawer-actions">
+              <span class="copy-wrap">
+                <button type="button" id="copy-compare-btn" class="ghost-btn tiny-btn">Copy All</button>
+                <span class="tip" role="status"></span>
+              </span>
+              <button type="button" id="close-compare-btn" class="ghost-btn tiny-btn">Close</button>
+            </div>
+          </div>
+          <div id="compare-list" class="compare-list"></div>
+        </section>
 
         <div id="reader-status" class="state-banner" hidden></div>
 
@@ -145,7 +261,9 @@
         <footer id="copyright-footer" class="copyright-footer"></footer>
       </main>
 
-      <!-- Search Results Pane -->
+      <!-- ================================================================ -->
+      <!-- PANE 2: SEARCH RESULTS                                           -->
+      <!-- ================================================================ -->
       <section id="search-pane" class="pane" hidden aria-label="Search results">
         <div class="search-filters">
           <select id="search-sort-select" class="select-control" aria-label="Sort search results">
@@ -168,6 +286,52 @@
             Load More Verses
           </button>
         </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- PANE 3: SAVED HIGHLIGHTS & NOTES LIBRARY                         -->
+      <!-- ================================================================ -->
+      <section id="saved-pane" class="pane" hidden aria-label="Saved highlights and notes">
+        <div class="saved-toolbar">
+          <div class="saved-account-banner">
+            <span id="saved-account-text" class="saved-account-text">
+              Saved locally in Chrome. Sign in on Bible.com to sync your YouVersion account!
+            </span>
+            <div class="saved-toolbar-btns">
+              <button type="button" id="refresh-saved-btn" class="ghost-btn tiny-btn">
+                Refresh
+              </button>
+              <span class="copy-wrap">
+                <button
+                  type="button"
+                  id="export-saved-btn"
+                  class="ghost-btn tiny-btn"
+                  title="Copy all visible highlights and notes as Markdown"
+                >
+                  Copy All Markdown
+                </button>
+                <span class="tip" role="status"></span>
+              </span>
+            </div>
+          </div>
+
+          <div class="saved-filter-row">
+            <select id="saved-kind-select" class="select-control" aria-label="Filter saved items">
+              <option value="all">All Saved (Notes &amp; Highlights)</option>
+              <option value="notes">Notes Only</option>
+              <option value="highlights">Highlights Only</option>
+            </select>
+            <input
+              type="search"
+              id="saved-filter-input"
+              class="search-input compact-input"
+              placeholder="Filter notes or verses…"
+            />
+          </div>
+        </div>
+
+        <div id="saved-status" class="state-banner" hidden></div>
+        <div id="saved-list" class="saved-list"></div>
       </section>
 
       <!-- Always-visible Session Status & Diagnostics Log Footer -->

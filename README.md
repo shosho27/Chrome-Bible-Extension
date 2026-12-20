@@ -1,44 +1,51 @@
 # Chrome Bible Extension
 
-**Current Version:** `v0.2.1` (Verified Live in Chrome + Friend Shareable Package Ready)
+**Current Version:** `v0.3.0` (Highlights, Study Notes, Bible.com Account Sync, Audio, Compare & Saved Library — Pending Visual Confirmation of `v0.3.0` Study Features)
 
-A Manifest V3 Chrome Side Panel extension that connects directly to [Bible.com](https://www.bible.com/bible/111/JHN.1.NIV) (YouVersion) so you can search keywords, jump to passages, browse chapters across major English translations, and copy clean, footnote-free verses in one click alongside any webpage.
+A Manifest V3 Chrome Side Panel extension that connects directly to [Bible.com](https://www.bible.com/bible/111/JHN.1.NIV) (YouVersion) so you can search keywords, browse chapters across major translations, highlight verses in 5 colors, write and sync private study notes with your Bible.com account, listen to chapter audio, compare translations side-by-side, and copy clean verses alongside any webpage.
+
+Repository: [https://github.com/shosho27/Chrome-Bible-Extension](https://github.com/shosho27/Chrome-Bible-Extension)
 
 ## Features
 
 - **Persistent Chrome Side Panel**: Stays open next to Google Docs, sermon notes, email, or study pages without closing when you click away.
-- **Keyword & Phrase Search**: Searches Bible.com (`Relevance` or `Book Order`, filterable by Old or New Testament) with infinite `Load More Verses` pagination.
-- **Direct Reference & URL Jump**: Enter `John 1`, `John 3:16`, `1 Cor 13:4-7`, `PSA.23`, or paste a full `https://www.bible.com/bible/111/JHN.1.NIV` URL to jump straight to that chapter and highlight/pre-select the target verses.
-- **Full Chapter Reader**: Browse all 66 books and chapters with `◀` / `▶` chapter navigation and quick translation switching (`NIV`, `ESV`, `NLT`, `KJV`, `NKJV`, `CSB`, `NASB 2020`, `NASB 1995`, `AMP`, `LSB`, `BSB`, `MSG`, `NABRE`, `HCSB`).
+- **Bible.com Account Sign-In & Two-Way Sync (with Local Fallback)**:
+  - Click **Sign in** in the header to log into your official Bible.com / YouVersion account — your **5-color verse highlights** and **private study notes** automatically sync two-way with Bible.com and the YouVersion mobile app.
+  - Works out of the box even **without signing in**: highlights and notes save locally inside Chrome (`chrome.storage.local`) so anyone can start studying right away.
+- **Color Highlighting & Inline Study Notes**:
+  - Select one or multiple verses (`Shift+Click` for a range) and click any of the **5 YouVersion highlight color swatches** (Yellow, Green, Blue, Orange, Pink) or click **+ Note** to attach a study note right below the verse.
+- **Saved & Notes Library Tab**:
+  - Browse, search, filter (`All`, `Notes Only`, `Highlights Only`), jump back to chapters, or click **Copy All Markdown** to export all your highlights and notes cleanly into sermon/study documents.
+- **Parallel Translation Compare, Audio Chapters & Verse of the Day**:
+  - Select any verse(s) and click **Compare** to view and copy `NIV`, `ESV`, `NLT`, and `KJV` side-by-side.
+  - Click **🔊** in the chapter bar to listen to official Bible.com chapter audio.
+  - Click **VOTD** in the translation bar to read and copy today's official Bible.com Verse of the Day, plus one-click **Recent Lookup** chips.
 - **Clean Single & Multi-Verse Copy**:
   - Strips footnote markers (`#`) and inline study notes automatically so copied verses paste cleanly.
-  - Click one verse's **Copy** button, or click multiple verses (`Shift+Click` for a range) and click **Copy Selected** to copy a combined reference like `John 1:1-5 (NIV)`.
   - Configurable **Copy Format Options**: verse-then-reference, reference-then-verse, quoted inline, or text-only, plus optional `[1]` verse numbers and Bible.com URL.
 - **Active Tab Sync & Right-Click Search**:
-  - **Sync Tab** button (and automatic sync on open if your active tab is on Bible.com) mirrors the chapter or search currently open on `bible.com`.
-  - Select any text or verse reference on any webpage, right-click, and choose **Search "..." in Chrome Bible Extension**.
-- **Built-in Version & Session Diagnostics**: Displays the running version (`v0.2.1`) in the header and includes a live session status/log footer with a **Copy log** button.
+  - **Sync** button mirrors the chapter or search currently open on `bible.com` and refreshes your signed-in session.
+  - Highlight any text or verse reference on any webpage, right-click, and choose **Search "..." in Chrome Bible Extension**.
+- **Built-in Version & Session Diagnostics**: Displays the running version (`v0.3.0`) in the header and includes a live session status/log footer with a **Copy log** button.
 
 ## Verification Status
 
-- **Confirmed by Shane (`2026-12-20`)**: Unpacked installation, custom icon rendering, and live extension operation in Google Chrome.
-- **Untested**: Chrome Web Store review submission and unpacked loading on Windows Edge/Brave.
+- **Confirmed by Shane (`v0.2.1`, `2026-12-20`)**: Unpacked installation, custom icon rendering, and live side panel operation in Google Chrome.
+- **Pending Live Confirmation (`v0.3.0`)**: Two-way Bible.com account highlight/note sync, Saved & Notes library export, Compare drawer, and Chapter Audio player.
 
-## Loading Unpacked in Your Chrome
+## Installing in Google Chrome (For Friends & New Users)
 
-1. Open `chrome://extensions` in Google Chrome.
-2. Enable **Developer mode** in the top-right corner.
-3. Click **Load unpacked** and select `/Users/shaneshornock/Github/Chrome Bible Extension`.
-4. Click the **Chrome Bible Extension** icon in the toolbar (pin it via the puzzle-piece menu) to open the Side Panel.
+You can download the code directly from [https://github.com/shosho27/Chrome-Bible-Extension](https://github.com/shosho27/Chrome-Bible-Extension) (**Code → Download ZIP**) or use the packaged `Chrome-Bible-Extension-v0.3.0.zip`:
 
-## Sending to Friends
+1. Unzip the download and move the folder to a permanent location (such as your **Documents** folder).
+2. Open `chrome://extensions` in Google Chrome.
+3. Turn ON **Developer mode** in the top-right corner.
+4. Click **Load unpacked** (top-left) and select the **`Chrome-Bible-Extension`** folder (the folder containing `manifest.json`).
+5. Click the puzzle-piece icon in Chrome's toolbar, pin **Chrome Bible Extension**, and click the blue open-Bible icon anytime!
 
-A ready-to-share bundle with step-by-step plain-English install instructions is built at:
+Full friend instructions: [INSTALL-FOR-FRIENDS.md](INSTALL-FOR-FRIENDS.md)
 
-- **ZIP to send friends:** `dist/Chrome-Bible-Extension-v0.2.1.zip`
-- **Instructions included inside the ZIP:** [INSTALL-FOR-FRIENDS.md](INSTALL-FOR-FRIENDS.md) + `READ-ME-FIRST-HOW-TO-INSTALL.txt`
-
-To rebuild the shareable ZIP or regenerate icons after any future edits:
+## Building the Friend Package
 
 ```sh
 swift scripts/generate-icons.swift

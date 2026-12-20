@@ -55,7 +55,8 @@ English
 | `storage` | permissions | Saves the user's selected Bible translation, last-read chapter, copy formatting preferences, and session diagnostics locally. |
 | `tabs` | permissions | Allows the user to sync the side panel with an open Bible.com passage tab and open the current verse or search page directly on Bible.com. |
 | `contextMenus` | permissions | Adds a right-click menu item on selected webpage text so users can search highlighted words or Bible references directly in the side panel. |
-| `https://www.bible.com/*` | host_permissions | Fetches Bible chapters, translation metadata, and verse search results directly from Bible.com on the user's behalf. |
+| `https://www.bible.com/*` | host_permissions | Fetches Bible chapters, translation metadata, audio recordings, Verse of the Day, verse search results, and active Bible.com sign-in status on the user's behalf. |
+| `https://moments.youversionapi.com/*` | host_permissions | Syncs the signed-in user's Bible.com verse highlight colors and private study notes directly with their YouVersion account. |
 
 ## Privacy & Data Use
 
@@ -72,6 +73,7 @@ English
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
+| 0.3.0 | 2026-12-20 | Added 5-color verse highlighting, inline study notes, two-way Bible.com account sync (with local fallback), Saved & Notes library tab, parallel translation compare, chapter audio, and Verse of the Day. | Draft |
 | 0.2.1 | 2026-12-20 | Confirmed live unpacked Chrome operation with custom icon set and refreshed friend distribution bundle. | Verified Local |
 | 0.2.0 | 2026-12-20 | Applied custom open-Bible icon set (`16`, `32`, `48`, `128`) and side panel brand mark, plus friend distribution packaging. | Draft |
 | 0.1.0 | 2026-12-20 | Initial side panel reader, Bible.com search, reference parser, multi-verse clean copy, tab sync, and diagnostic log. | Draft |
