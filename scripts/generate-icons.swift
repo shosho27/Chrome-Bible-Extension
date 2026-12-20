@@ -17,7 +17,9 @@ if CommandLine.arguments.contains("--version") {
     exit(0)
 }
 
-let sourcePath = rootDir.appendingPathComponent("assets/source-icon.jpg").path
+let preferredSource = rootDir.appendingPathComponent("icon/app.png").path
+let fallbackSource = rootDir.appendingPathComponent("assets/source-icon.jpg").path
+let sourcePath = fm.fileExists(atPath: preferredSource) ? preferredSource : fallbackSource
 
 guard let srcImg = NSImage(contentsOfFile: sourcePath),
       let tiff = srcImg.tiffRepresentation,
