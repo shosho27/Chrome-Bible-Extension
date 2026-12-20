@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Chrome Bible Extension",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Search Bible.com (YouVersion), browse chapters and translations, and copy verses cleanly from the Chrome side panel.",
   "icons": {
     "16": "icons/icon-16.png",

@@ -1,4 +1,4 @@
-# How to Install Chrome Bible Extension (v0.2.0)
+# How to Install Chrome Bible Extension (v0.2.1)
 
 Thank you for trying **Chrome Bible Extension**! It adds a Bible.com side panel right inside Google Chrome (or Brave / Microsoft Edge) so you can search keywords, look up passages, switch translations (`NIV`, `ESV`, `NLT`, `KJV`, `NKJV`, `CSB`, `NASB`, etc.), and copy clean verses alongside any document or webpage.
 
@@ -6,7 +6,7 @@ Thank you for trying **Chrome Bible Extension**! It adds a Bible.com side panel 
 
 ## Step 1 — Unzip the File (and Keep the Folder Somewhere Permanent)
 
-1. Double-click **`Chrome-Bible-Extension-v0.2.0.zip`** (on Windows: right-click → **Extract All…**).
+1. Double-click **`Chrome-Bible-Extension-v0.2.1.zip`** (on Windows: right-click → **Extract All…**).
 2. Move the unzipped **`Chrome-Bible-Extension`** folder to a permanent spot where it won't get accidentally deleted — for example your **Documents** or **Applications** folder (avoid leaving it in *Downloads* if you regularly empty Downloads, because Chrome reads the extension from this folder).
 
 ---

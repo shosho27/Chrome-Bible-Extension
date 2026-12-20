@@ -72,5 +72,6 @@ English
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
+| 0.2.1 | 2026-12-20 | Confirmed live unpacked Chrome operation with custom icon set and refreshed friend distribution bundle. | Verified Local |
 | 0.2.0 | 2026-12-20 | Applied custom open-Bible icon set (`16`, `32`, `48`, `128`) and side panel brand mark, plus friend distribution packaging. | Draft |
 | 0.1.0 | 2026-12-20 | Initial side panel reader, Bible.com search, reference parser, multi-verse clean copy, tab sync, and diagnostic log. | Draft |

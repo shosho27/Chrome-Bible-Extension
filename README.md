@@ -1,6 +1,6 @@
 # Chrome Bible Extension
 
-**Current Version:** `v0.2.0` (Custom App Icon Applied + Friend Shareable Package Ready — Pending Live Visual Confirmation)
+**Current Version:** `v0.2.1` (Verified Live in Chrome + Friend Shareable Package Ready)
 
 A Manifest V3 Chrome Side Panel extension that connects directly to [Bible.com](https://www.bible.com/bible/111/JHN.1.NIV) (YouVersion) so you can search keywords, jump to passages, browse chapters across major English translations, and copy clean, footnote-free verses in one click alongside any webpage.
 
@@ -17,7 +17,12 @@ A Manifest V3 Chrome Side Panel extension that connects directly to [Bible.com](
 - **Active Tab Sync & Right-Click Search**:
   - **Sync Tab** button (and automatic sync on open if your active tab is on Bible.com) mirrors the chapter or search currently open on `bible.com`.
   - Select any text or verse reference on any webpage, right-click, and choose **Search "..." in Chrome Bible Extension**.
-- **Built-in Version & Session Diagnostics**: Displays the running version (`v0.2.0`) in the header and includes a live session status/log footer with a **Copy log** button.
+- **Built-in Version & Session Diagnostics**: Displays the running version (`v0.2.1`) in the header and includes a live session status/log footer with a **Copy log** button.
+
+## Verification Status
+
+- **Confirmed by Shane (`2026-12-20`)**: Unpacked installation, custom icon rendering, and live extension operation in Google Chrome.
+- **Untested**: Chrome Web Store review submission and unpacked loading on Windows Edge/Brave.
 
 ## Loading Unpacked in Your Chrome
 
@@ -30,7 +35,7 @@ A Manifest V3 Chrome Side Panel extension that connects directly to [Bible.com](
 
 A ready-to-share bundle with step-by-step plain-English install instructions is built at:
 
-- **ZIP to send friends:** `dist/Chrome-Bible-Extension-v0.2.0.zip`
+- **ZIP to send friends:** `dist/Chrome-Bible-Extension-v0.2.1.zip`
 - **Instructions included inside the ZIP:** [INSTALL-FOR-FRIENDS.md](INSTALL-FOR-FRIENDS.md) + `READ-ME-FIRST-HOW-TO-INSTALL.txt`
 
 To rebuild the shareable ZIP or regenerate icons after any future edits:
